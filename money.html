@@ -1,0 +1,154 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lazy Money</title>
+<meta name="claude:search" content="Lazy Money is an expense tracker with a sleepy panda. Add expenses, set a budget, and let a baby panda explain your spending.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#dff0e3;--card:#fff;--ink:#183a2b;--soft:#eef6ef;--line:#b9d8c2;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10241b;--card:#1a3427;--ink:#eaf6ee;--soft:#22422f;--line:#38604a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10241b;--card:#1a3427;--ink:#eaf6ee;--soft:#22422f;--line:#38604a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px 'Baloo 2',system-ui,sans-serif;padding:16px}
+main{max-width:860px;margin:auto;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+h1{grid-column:1/-1;margin:0;font-size:2.2rem;text-align:center}h2{margin:0 0 8px;font-size:1.2rem}
+section{background:var(--card);border-radius:22px;padding:16px;border:2px solid var(--line);min-width:0}
+input,select{width:100%;font:inherit;color:inherit;background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+button{font:700 1rem 'Baloo 2',system-ui;border:0;border-radius:99px;padding:10px 18px;background:#ffd45c;color:#183a2b;cursor:pointer;box-shadow:0 4px 0 #c79a1f;margin:4px 4px 4px 0}
+button:focus-visible{outline:3px solid var(--ink)}button:hover,.wob{animation:wob .5s}
+@keyframes wob{25%{transform:rotate(-6deg) scale(1.08)}50%{transform:rotate(5deg) scale(.95)}75%{transform:rotate(-3deg)}}
+.stage{text-align:center}svg{width:220px;max-width:100%;height:auto}.say{background:var(--soft);border-radius:16px;padding:8px 14px;min-height:44px}
+.body{transform-origin:100px 180px;animation:breathe 3s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.03,.96)}}
+.open,.pen,.awake .shut,.awake .z{display:none}.awake .open,.awake .pen{display:inline}.awake .body{animation:none}
+.pen{animation:write .3s infinite alternate}@keyframes write{to{transform:translate(14px,4px)}}
+.z{animation:z 2s infinite}@keyframes z{from{opacity:0;transform:translateY(10px)}50%{opacity:1}to{opacity:0;transform:translateY(-14px)}}
+#baby{display:none}#baby.in{display:block;animation:in .8s}@keyframes in{from{transform:translateX(-100%);opacity:0}60%{transform:translateX(8%) rotate(8deg)}}
+.stick{transform-origin:150px 130px;animation:point 1s infinite alternate}@keyframes point{to{transform:rotate(14deg)}}
+ul{list-style:none;padding:0;margin:0}li{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}li span{flex:1;overflow-wrap:anywhere}
+li button{padding:2px 10px;background:#ffab97;box-shadow:none}meter{width:100%;height:18px}
+.help{grid-column:1/-1;text-align:center;margin:0}
+#toast{position:fixed;left:50%;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,200%);opacity:0;background:var(--ink);color:var(--card);padding:10px 18px;border-radius:99px;transition:.35s;width:max-content;max-width:90%;pointer-events:none}
+#toast.on{transform:translate(-50%,0);opacity:1}
+.coin{position:fixed;font-size:2rem;pointer-events:none;z-index:9;transition:all .8s cubic-bezier(.4,-.4,.6,1)}
+#donut svg{display:block;margin:auto;width:180px;animation:pop .6s}@keyframes pop{from{transform:scale(.6) rotate(-90deg);opacity:0}}
+#legend div{display:flex;gap:8px;align-items:center}#legend i{width:14px;height:14px;border-radius:4px}
+#bars{display:flex;gap:6px;height:200px;align-items:flex-end}#bars div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:.75rem}
+#bars i{background:#4caf7d;border-radius:8px 8px 0 0;transform-origin:bottom;animation:grow .6s}@keyframes grow{from{transform:scaleY(0)}}
+li{animation:in .5s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.spot{border-color:#ff9f1c;box-shadow:0 0 0 4px #ff9f1c66}#baby{text-align:center}
+.talk svg{animation:hop .45s infinite alternate}@keyframes hop{to{transform:translateY(-10px) rotate(3deg)}}
+</style></head><body><main>
+<h1>Lazy Money</h1>
+<p class="help">1. Type an amount &nbsp; 2. Tap <b>Add expense</b> &nbsp; 3. Ask the baby panda to explain</p>
+<section class="stage">
+<svg id="panda" viewBox="0 0 200 200" role="img" aria-label="Panda">
+<g class="body"><ellipse cx="100" cy="150" rx="62" ry="42" fill="#fff" stroke="#222" stroke-width="3"/>
+<g fill="#222"><ellipse cx="55" cy="175" rx="24" ry="16"/><ellipse cx="145" cy="175" rx="24" ry="16"/><circle cx="55" cy="42" r="19"/><circle cx="145" cy="42" r="19"/></g>
+<circle cx="100" cy="80" r="55" fill="#fff" stroke="#222" stroke-width="3"/>
+<g fill="#222"><ellipse cx="77" cy="76" rx="16" ry="20" transform="rotate(30 77 76)"/><ellipse cx="123" cy="76" rx="16" ry="20" transform="rotate(-30 123 76)"/><ellipse cx="100" cy="98" rx="8" ry="5"/></g>
+<path class="shut" d="M70 77q8 7 16 0M114 77q8 7 16 0" stroke="#fff" stroke-width="3" fill="none"/>
+<g class="open" fill="#fff"><circle cx="80" cy="74" r="6"/><circle cx="120" cy="74" r="6"/></g>
+<path d="M89 110q11 9 22 0" stroke="#222" stroke-width="3" fill="none"/></g>
+<g class="pen"><rect x="70" y="145" width="60" height="38" rx="4" fill="#ffd45c"/><path d="M78 156h35M78 166h28" stroke="#183a2b" stroke-width="3"/><path d="M112 168l24-28" stroke="#e5533d" stroke-width="7"/></g>
+<text class="z" x="160" y="30" font-size="30" fill="currentColor">Zz</text></svg>
+<p class="say" id="msg" aria-live="polite">Shh… panda is sleeping.</p>
+<div id="baby"><svg viewBox="0 0 200 200" role="img" aria-label="Baby panda with glasses and pointer stick">
+<g fill="#222"><circle cx="55" cy="35" r="17"/><circle cx="125" cy="35" r="17"/><ellipse cx="68" cy="182" rx="17" ry="11"/><ellipse cx="112" cy="182" rx="17" ry="11"/></g>
+<ellipse cx="90" cy="130" rx="36" ry="34" fill="#fff" stroke="#222" stroke-width="3"/>
+<path d="M56 140h68l4 36h-30l-8-18-8 18H52z" fill="#fff" stroke="#222" stroke-width="3"/>
+<path d="M72 144l3 7h7l-6 4 3 8-7-5-7 5 3-8-6-4h7z" fill="#e5533d"/><path d="M112 144l-10 14h8l-4 12 14-17h-8z" fill="#3b7dd8"/>
+<circle cx="90" cy="75" r="46" fill="#fff" stroke="#222" stroke-width="3"/>
+<g fill="#222"><ellipse cx="72" cy="74" rx="13" ry="16"/><ellipse cx="108" cy="74" rx="13" ry="16"/><ellipse cx="90" cy="94" rx="6" ry="4"/></g>
+<g fill="#fff"><circle cx="73" cy="73" r="5"/><circle cx="107" cy="73" r="5"/></g>
+<g fill="none" stroke="#3b7dd8" stroke-width="4"><circle cx="72" cy="74" r="18"/><circle cx="108" cy="74" r="18"/></g>
+<path d="M83 104q7 8 14 0" stroke="#222" stroke-width="3" fill="none"/>
+<g class="stick"><path d="M140 130l48-62" stroke="#a9702f" stroke-width="6" stroke-linecap="round"/><ellipse cx="135" cy="134" rx="17" ry="11" fill="#222"/></g></svg>
+<p class="say" id="report"></p></div>
+</section>
+<section><h2>Add an expense</h2>
+<div id="form">
+<input id="date" type="date" aria-label="Date"><input id="amount" type="number" min="0.01" step="0.01" placeholder="Amount (₹)" aria-label="Amount">
+<select id="cat" aria-label="Category"><option>Food</option><option>Transport</option><option>Entertainment</option><option>Book</option></select>
+<input id="desc" placeholder="What was it for?" maxlength="60" aria-label="Description">
+<button type="button" id="add">Add expense</button><button type="button" id="view">Panda, explain my money</button><button type="button" id="voice">Voice: off</button></div>
+<h2>Budget</h2><input id="budget" type="number" min="0" placeholder="Your budget (₹)" aria-label="Budget"><meter id="meter" min="0" max="1" value="0"></meter><div id="total"></div></section>
+<section><h2>Where your money goes</h2><div id="donut"></div><div id="legend"></div></section>
+<section><h2>Last 7 days</h2><div id="bars"></div></section>
+<section style="grid-column:1/-1"><h2>My expenses</h2><ul id="list"></ul></section>
+</main><div id="toast" role="status"></div><script>
+const $=id=>document.getElementById(id), money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
+let data={items:[],budget:0}, timer;
+try{const s=JSON.parse(localStorage.getItem('lazy'));if(s&&Array.isArray(s.items))data=s}catch(e){}
+const save=()=>{try{localStorage.setItem('lazy',JSON.stringify(data))}catch(e){}};
+const total=()=>data.items.reduce((t,x)=>t+x.amount,0);
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+function report(){
+ if(!data.items.length)return 'No expenses yet. Add one and I will explain it!';
+ const c={};data.items.forEach(x=>c[x.cat]=(c[x.cat]||0)+x.amount);
+ const [name,v]=Object.entries(c).sort((a,b)=>b[1]-a[1])[0], left=data.budget-total();
+ return `You spent ${money(total())} in ${data.items.length} expense(s). Most went on ${name}: ${money(v)}.`+(data.budget?(left>=0?` ${money(left)} left. Good job!`:` Over budget by ${money(-left)}!`):'');
+}
+let tt;function toast(t){$('toast').textContent=t;$('toast').className='on';clearTimeout(tt);tt=setTimeout(()=>$('toast').className='',2200)}
+function fly(){const c=document.createElement('div'),a=$('add').getBoundingClientRect(),p=$('panda').getBoundingClientRect();
+ c.className='coin';c.textContent='🪙';c.style.left=a.left+'px';c.style.top=a.top+'px';document.body.append(c);c.getBoundingClientRect();
+ c.style.left=p.left+p.width/2+'px';c.style.top=p.top+p.height/2+'px';c.style.opacity=.2;setTimeout(()=>c.remove(),850)}
+const COL={Food:'#ff8a65',Transport:'#4f9be8',Entertainment:'#b279d8',Book:'#f2b928'};
+function graphs(){
+ const sum=total();let off=25,ring='',key='';
+ for(const [n,col] of Object.entries(COL)){const v=data.items.filter(x=>x.cat===n).reduce((t,x)=>t+x.amount,0);if(!v)continue;
+  const pc=v/sum*100;ring+=`<circle r="15.915" cx="21" cy="21" fill="none" stroke="${col}" stroke-width="7" stroke-dasharray="${pc} ${100-pc}" stroke-dashoffset="${off}"/>`;off-=pc;
+  key+=`<div><i style="background:${col}"></i>${n}: ${money(v)} (${Math.round(pc)}%)</div>`}
+ $('donut').innerHTML=sum?`<svg viewBox="0 0 42 42" role="img" aria-label="Spending by category">${ring}</svg>`:'Add an expense to see this graph.';
+ $('legend').innerHTML=key;
+ const days=[...Array(7)].map((_,i)=>{const d=new Date(today()+'T00:00Z');d.setUTCDate(d.getUTCDate()-6+i);const k=d.toISOString().slice(0,10);
+  return {k,v:data.items.filter(x=>x.date===k).reduce((t,x)=>t+x.amount,0)}});
+ const max=Math.max(...days.map(d=>d.v),1);
+ $('bars').innerHTML=days.map(d=>`<div>${d.v?money(d.v):''}<i style="height:${d.v/max*75}%"></i>${d.k.slice(8)}/${d.k.slice(5,7)}</div>`).join('');
+}
+function draw(){
+ graphs();
+ $('list').replaceChildren(...data.items.map((x,i)=>{const li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');
+  s.textContent=`${x.date} · ${x.cat} · ${x.desc||'No note'} · ${money(x.amount)}`;b.textContent='Delete';
+  b.onclick=()=>{data.items.splice(i,1);save();draw()};li.append(s,b);return li}));
+ if(!data.items.length)$('list').textContent='Nothing here yet. Your first expense will show up in this list.';
+ $('total').textContent='Total spent: '+money(total())+(data.budget?' of '+money(data.budget):'');
+ $('meter').value=data.budget?Math.min(total()/data.budget,1):0;
+ if($('baby').className){stopTour();$('report').textContent=report()}
+}
+const addExpense=()=>{const amount=Number($('amount').value),date=$('date').value;
+ if(!date||!(amount>0&&isFinite(amount))){toast('Please type an amount above 0 and pick a date.');$('amount').focus();return}
+ data.items.push({date,amount,cat:$('cat').value,desc:$('desc').value.trim()});save();draw();fly();toast('Added '+money(amount)+' ✔');
+ $('amount').value=$('desc').value='';clearTimeout(timer);$('panda').classList.add('awake');$('msg').textContent='I am awake! Writing '+money(amount)+'…';
+ timer=setTimeout(()=>{$('panda').classList.remove('awake');$('msg').textContent='Saved. Back to sleep… Zz'},2500)};
+$('add').onclick=addExpense;
+$('form').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();addExpense()}};
+let tour=0,voice=false,typer,next;
+function stopTour(){tour++;clearInterval(typer);clearTimeout(next);$('baby').classList.remove('talk');document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));try{speechSynthesis.cancel()}catch(e){}}
+function story(){
+ if(!data.items.length)return [['panda',report()]];
+ const by={},day={};data.items.forEach(x=>{by[x.cat]=(by[x.cat]||0)+x.amount});
+ const [cat,v]=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+ const from=new Date(Date.parse(today())-6*864e5).toISOString().slice(0,10);
+ data.items.filter(x=>x.date>=from&&x.date<=today()).forEach(x=>day[x.date]=(day[x.date]||0)+x.amount);
+ const top=Object.entries(day).sort((a,b)=>b[1]-a[1])[0], last=data.items[data.items.length-1];
+ return [['panda',report()],
+  ['donut',`Look at this circle! ${cat} is your biggest slice, ${Math.round(v/total()*100)} percent of your spending.`],
+  ['bars',top?`These bars show the last 7 days. You spent the most on ${top[0].slice(8)}/${top[0].slice(5,7)}: ${money(top[1])}.`:'No spending in the last 7 days, so there are no bars.'],
+  ['list',`Your latest entry is ${money(last.amount)} for ${last.desc||last.cat}. Keep tracking!`]];
+}
+function tell(steps,i,id){
+ if(id!==tour)return;
+ document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));
+ const [target,text]=steps[i], box=$(target).closest('section'), b=$('baby');
+ box.append(b);box.classList.add('spot');b.className='';void b.offsetWidth;b.className='in talk';
+ box.scrollIntoView({behavior:'smooth',block:target==='list'?'end':'start'});
+ let n=0;$('report').textContent='';clearInterval(typer);
+ typer=setInterval(()=>{$('report').textContent=text.slice(0,++n);if(n>=text.length){clearInterval(typer);b.classList.remove('talk')}},35);
+ if(voice)try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.pitch=1.6;speechSynthesis.speak(u)}catch(e){}
+ next=setTimeout(()=>{if(i+1<steps.length)tell(steps,i+1,id);else box.classList.remove('spot')},text.length*(voice?85:35)+2200);
+}
+$('view').onclick=()=>{stopTour();tell(story(),0,tour)};
+$('voice').onclick=()=>{voice=!voice;$('voice').textContent=voice?'Voice: on':'Voice: off';if(!voice)try{speechSynthesis.cancel()}catch(e){}};
+$('budget').oninput=e=>{data.budget=Math.max(Number(e.target.value)||0,0);save();draw()};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){b.classList.remove('wob');void b.offsetWidth;b.classList.add('wob')}});
+$('date').value=today();$('budget').value=data.budget||'';draw();
+</script></body></html>

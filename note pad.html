@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Husky Notes</title>
+<meta name="claude:search" content="Husky Notes is a notepad with an animated husky that writes your current line on a chalkboard. It opens and saves text files.">
+<style>
+:root{color-scheme:light;--bg:#e8f1f8;--card:#fff;--ink:#17283a;--line:#c3d6e6;--red:#d62828;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1a26;--card:#182838;--ink:#e8f1f8;--line:#30475e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1a26;--card:#182838;--ink:#e8f1f8;--line:#30475e}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}
+main{max-width:900px;height:100%;margin:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+header,nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}h1{font-size:1.3rem;margin:0;flex:1}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 13px;cursor:pointer;transition:transform .15s}
+button:hover{transform:translateY(-2px)}button:active{transform:scale(.95)}
+.stage{display:flex;gap:6px;align-items:stretch}svg{width:150px;flex:none;align-self:flex-end}
+.board{flex:1;min-width:0;background:#245c48;color:#fff;border:8px solid #a9713d;border-radius:10px;padding:12px;font:1.15rem 'Comic Sans MS',cursive;overflow:hidden;overflow-wrap:anywhere}
+.board::after{content:"▍";animation:blink 1s steps(2) infinite}@keyframes blink{to{opacity:0}}
+textarea{flex:1;min-height:150px;width:100%;resize:none;font:18px/1.7 Georgia,serif;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.paw{transform-origin:110px 150px}.writing .paw{animation:write .22s infinite alternate}@keyframes write{to{transform:rotate(-13deg)}}
+.tail{transform-origin:40px 160px;animation:wag 1s infinite alternate}@keyframes wag{to{transform:rotate(-18deg)}}
+.head{animation:nod 3s ease-in-out infinite}@keyframes nod{50%{transform:translateY(3px)}}
+.shut,.sleep .eyes{display:none}.sleep .shut{display:inline}
+footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.85rem;opacity:.75}
+@media(max-width:500px){svg{width:100px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.blush{opacity:.55}.cover,.hearts{display:none}.shy .cover,.shy .hearts{display:inline}.shy .paw{display:none}.shy .blush{opacity:1}
+.shy{animation:shy .5s 4 alternate}@keyframes shy{to{transform:rotate(5deg)}}.hearts text{animation:float 1s infinite alternate}@keyframes float{to{transform:translateY(-10px)}}
+.shy .eyes{display:none}.shy .shut{display:inline;transform-origin:88px 98px;transform:scaleY(-1)}
+</style></head><body><main>
+<header><h1>Husky Notes</h1><nav><button id="new">New</button><button id="open">Open</button><button id="save">Save</button><button id="spell">Spelling: on</button></nav></header>
+<div class="stage">
+<svg id="dog" class="sleep" viewBox="0 0 180 200" role="img" aria-label="Cute husky puppy">
+<path class="tail" d="M50 175C5 180 0 130 28 128C20 150 35 158 58 155Z" fill="#8d9bb5"/>
+<ellipse cx="88" cy="172" rx="42" ry="34" fill="#8d9bb5"/><ellipse cx="88" cy="178" rx="27" ry="28" fill="#fff"/>
+<ellipse cx="66" cy="196" rx="16" ry="10" fill="#fff"/><ellipse cx="110" cy="196" rx="16" ry="10" fill="#fff"/>
+<g class="head"><g stroke="#8d9bb5" stroke-width="14" stroke-linejoin="round" fill="#8d9bb5"><path d="M35 62L38 24L72 44Z"/><path d="M141 62L138 24L104 44Z"/></g>
+<path d="M43 46V32L60 43ZM133 46V32L116 43Z" fill="#ffc4cf"/>
+<ellipse cx="88" cy="92" rx="66" ry="58" fill="#8d9bb5"/>
+<path d="M88 66C70 40 30 62 26 100C30 162 146 162 150 100C146 62 106 40 88 66Z" fill="#fff"/>
+<g class="eyes"><g fill="#26344d"><ellipse cx="62" cy="96" rx="12" ry="14"/><ellipse cx="114" cy="96" rx="12" ry="14"/></g>
+<g fill="#fff"><circle cx="66" cy="90" r="5"/><circle cx="118" cy="90" r="5"/><circle cx="58" cy="102" r="2.5"/><circle cx="110" cy="102" r="2.5"/></g></g>
+<path class="shut" d="M51 98q11 9 22 0M103 98q11 9 22 0" stroke="#26344d" stroke-width="4" stroke-linecap="round" fill="none"/>
+<g class="blush" fill="#ff9fb2"><ellipse cx="45" cy="115" rx="11" ry="7"/><ellipse cx="131" cy="115" rx="11" ry="7"/></g>
+<ellipse cx="88" cy="113" rx="7" ry="5" fill="#26344d"/>
+<path d="M76 122q6 8 12 0q6 8 12 0" stroke="#26344d" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+<g class="paw"><path d="M118 165L150 145" stroke="#8d9bb5" stroke-width="18" stroke-linecap="round"/><path d="M150 154L172 124" stroke="#ffd45c" stroke-width="7" stroke-linecap="round"/><circle cx="152" cy="144" r="13" fill="#fff"/></g>
+<g class="cover"><g transform="translate(48 128)"><ellipse rx="18" ry="20" fill="#fff" stroke="#8d9bb5" stroke-width="3"/><ellipse cy="5" rx="8" ry="6" fill="#ff9fb2"/><g fill="#ff9fb2"><circle cx="-9" cy="-7" r="3.5"/><circle cy="-11" r="3.5"/><circle cx="9" cy="-7" r="3.5"/></g></g><g transform="translate(128 128)"><ellipse rx="18" ry="20" fill="#fff" stroke="#8d9bb5" stroke-width="3"/><ellipse cy="5" rx="8" ry="6" fill="#ff9fb2"/><g fill="#ff9fb2"><circle cx="-9" cy="-7" r="3.5"/><circle cy="-11" r="3.5"/><circle cx="9" cy="-7" r="3.5"/></g></g></g>
+<g class="hearts" fill="#ff5c85" font-size="28"><text x="4" y="35">♥</text><text x="150" y="30">♥</text><text x="86" y="22">♥</text></g></svg>
+<div class="board" id="board"></div></div>
+<textarea id="pad" spellcheck="true" lang="en" placeholder="Start writing…" aria-label="Note"></textarea>
+<footer><span id="count"></span><span id="status" role="status"></span></footer>
+<input type="file" id="file" accept=".txt,text/plain" hidden>
+</main><script>
+const $=id=>document.getElementById(id),pad=$('pad');let timer,sure=0,downloads=null,dirty=false;
+if(window.claude&&claude.use)claude.use('downloads').then(d=>downloads=d);
+const say=t=>$('status').textContent=t;
+function show(){const before=pad.value.slice(0,pad.selectionStart).split('\n').pop();
+ $('board').textContent=before.slice(-90)||'Woof! Type something and I will write it here.';
+ const w=pad.value.trim().split(/\s+/).filter(Boolean).length;$('count').textContent=`Words: ${w} · Characters: ${pad.value.length}`}
+function store(){try{localStorage.setItem('husky',pad.value);say('Draft kept in this browser')}catch(e){say('')}}
+const SWEET=/\b(love|my life|beautiful|beautyful|sweet ?heart|sweet ?heat|sweetie|sweet|cute|darling|honey|jaan|pyaa?r|miss you|kiss|hug|pretty|handsome)\b/gi;
+let sweet=0,shyTimer;
+const sweetCount=()=>(pad.value.match(SWEET)||[]).length;
+function react(){const n=sweetCount();if(n>sweet){clearTimeout(timer);clearTimeout(shyTimer);$('dog').setAttribute('class','shy');$('board').textContent='Aww… stop it, you are making me shy! ♥';
+ shyTimer=setTimeout(()=>{$('dog').setAttribute('class','');show()},3500)}sweet=n;return $('dog').classList.contains('shy')}
+pad.oninput=()=>{dirty=true;show();store();if(react()){$('board').textContent='Aww… stop it, you are making me shy! ♥';return}$('dog').setAttribute('class','writing');clearTimeout(timer);
+ timer=setTimeout(()=>{$('dog').setAttribute('class','');timer=setTimeout(()=>$('dog').setAttribute('class','sleep'),3000)},600)};
+pad.onclick=pad.onkeyup=()=>{if(!$('dog').classList.contains('shy'))show()};
+function setText(t){pad.value=t;pad.selectionStart=pad.selectionEnd=t.length;show();store();dirty=false;sweet=sweetCount();pad.focus()}
+function okToReplace(){if(!dirty||Date.now()-sure<4000){sure=0;return true}sure=Date.now();say('Unsaved changes. Press again to replace them.');return false}
+$('new').onclick=()=>{if(okToReplace())setText('')};
+$('open').onclick=()=>{if(okToReplace())$('file').click()};
+$('file').onchange=async e=>{const f=e.target.files[0];if(f){setText(await f.text());say('Opened '+f.name)}e.target.value=''};
+async function save(){try{
+ if(downloads)await downloads.save({filename:'note.txt',data:pad.value});
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pad.value],{type:'text/plain'}));a.download='note.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ dirty=false;say('Saved as note.txt')}catch(e){say('Not saved. Please try again.')}}
+$('save').onclick=save;
+$('spell').onclick=()=>{pad.spellcheck=!pad.spellcheck;$('spell').textContent='Spelling: '+(pad.spellcheck?'on':'off');pad.value=pad.value;pad.focus()};
+document.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save()}};
+let old='';try{old=localStorage.getItem('husky')||''}catch(e){}
+setText(old);
+</script></body></html>
